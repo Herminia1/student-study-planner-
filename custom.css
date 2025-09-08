@@ -1,0 +1,130 @@
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: "";
+  display: none;
+  position: absolute;
+  bottom: 0;
+  left: 10px;
+  width: 1.5rem;
+  height: 3px;
+  border-radius: 30%;
+  background: #0bad0b;
+  transition: width 0.5s;
+  margin-top: 5px;
+}
+
+.nav-link:hover,
+.nav-link:hover::after {
+  color: #0bad0b;
+  display: block;
+}
+
+body {
+  background: #f8fafc;
+}
+
+.content {
+  background: #fff;
+  border-radius: 1rem;
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.07);
+  padding: 2rem 2.5rem;
+}
+
+.day-cell {
+  min-height: 70px;
+  border: 1px solid #e3e6ea;
+  border-radius: 0.75rem;
+  position: relative;
+  padding-top: 1.7rem;
+  background-color: #f9fbfd;
+  margin: 2px;
+  transition: box-shadow 0.2s, background 0.2s;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+}
+
+.day-cell:hover {
+  background: #e9f2ff;
+  box-shadow: 0 4px 12px rgba(13, 110, 253, 0.08);
+  z-index: 2;
+}
+
+.day-number {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.7rem;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #6c757d;
+}
+
+.task-badge {
+  display: block;
+  margin: 0.3rem 0.1rem 0.1rem 0;
+  padding: 0.3rem 0.7rem;
+  font-size: 0.85rem;
+  border-radius: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: background 0.2s;
+}
+
+.task-completed {
+  background: linear-gradient(90deg, #b2fab4 60%, #e0ffe3 100%);
+  color: #256029;
+  border: 1px solid #a3e6a8;
+}
+
+.task-pending {
+  background: linear-gradient(90deg, #ffe082 60%, #fff7d6 100%);
+  color: #7c5a00;
+  border: 1px solid #ffe082;
+}
+
+.today-cell {
+  border: 2.5px solid #0d6efd;
+  background: #e3f0ff;
+  box-shadow: 0 0 0 2px #b6d4fe;
+}
+
+#calendar-body {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.calendar-nav-btn {
+  border-radius: 50%;
+  width: 2.5rem;
+  height: 2.5rem;
+  font-size: 1.3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: #e9ecef;
+  color: #0d6efd;
+  transition: background 0.2s, color 0.2s;
+}
+
+.calendar-nav-btn:hover {
+  background: #0d6efd;
+  color: #fff;
+}
+
+@media (max-width: 768px) {
+  .content {
+    padding: 1rem 0.5rem;
+  }
+
+  .day-cell {
+    min-height: 50px;
+    font-size: 0.95rem;
+  }
+}
